@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: clubsphere
+    runtime: node
+    plan: free
+    buildCommand: npm ci
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: MONGODB_URI
+        sync: false
+      - key: Secret
+        generateValue: true
+      - key: mapToken
+        sync: false
+      - key: Cloud_Name
+        sync: false
+      - key: API_Key
+        sync: false
+      - key: API_Secret
+        sync: false
